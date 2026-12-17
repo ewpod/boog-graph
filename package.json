@@ -1,0 +1,25 @@
+{
+  "name": "boog-graph",
+  "version": "1.0.0",
+  "description": "BOOG score (Better than Other Ordinary Guys) is a metric designed to separate the cream of the crop among MLB players.",
+  "main": ".",
+  "scripts": {
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ewpod/boog-graph.git"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/ewpod/boog-graph/issues"
+  },
+  "homepage": "https://ewpod.github.io/boog-graph/",
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "eslint": "^9.39.2",
+    "globals": "^16.5.0"
+  },
+  "dependencies": {
+  }
+}
