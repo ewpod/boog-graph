@@ -202,7 +202,7 @@ function remove_player(ev) {
     }
 }
 
-function create_graph(ev) {
+function create_graph() {
     let player_list = document.getElementById('chosen-players');
     if (!player_list || !player_list.hasChildNodes()) {
         return;
@@ -260,28 +260,28 @@ function graph_points(element_id, seasons, title, y_label_text, y_percentage = f
         .attr('width', graph_dimensions.width + graph_dimensions.left + graph_dimensions.right + graph_dimensions.legend);
 
     // Add the title.
-    const graph_title = svg.append('text')
+    svg.append('text')
         .attr('x', '50%')
         .attr('y', (graph_dimensions.top + graph_dimensions.margin) / 2)
         .attr('font-size', '150%')
         .style('text-anchor', 'middle')
-        .text((d) => title)
+        .text(() => title)
         ;
 
     // Add the labels for the axes.
     const x_label_y = graph_dimensions.top + graph_dimensions.height + graph_dimensions.bottom - graph_dimensions.margin;
-    const x_label = svg.append('text')
+    svg.append('text')
         .attr('x', '50%')
         .attr('y', x_label_y)
         .style('text-anchor', 'middle')
-        .text((d) => "Age (years)")
+        .text(() => "Age (years)")
         ;
-    const y_label = svg.append('text')
+    svg.append('text')
         .attr('x', graph_dimensions.margin)
         .attr('y', '50%')
         .attr('transform', `rotate(-90 ${graph_dimensions.margin} ${x_label_y / 2 - graph_dimensions.margin})`)
         .style('text-anchor', 'middle')
-        .text((d) => y_label_text)
+        .text(() => y_label_text)
         ;
 
     // Create the graph.
