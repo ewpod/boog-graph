@@ -4,7 +4,6 @@ name: Check processing BOOG Graphs
 
 on:
   pull_request:
-    types: [opened, reopened]
 
 jobs:
   check:
