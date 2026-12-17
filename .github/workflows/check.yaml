@@ -20,3 +20,12 @@ jobs:
       - name: Process BOOG data
         run: |
           ./process_boog_csv.py --output boog.json boog-progression.csv
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: latest
+
+      - name: Check JavaScript code
+        run: |
+          npm install
+          npx eslint graph.js autocomplete.js
