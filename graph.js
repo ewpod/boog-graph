@@ -74,6 +74,13 @@ function setup_events() {
         return;
     }
     graph.addEventListener('click', create_graph);
+
+    // Attach event to copy canvas to the clipboard.
+    for (const anchor of document.getElementsByTagName('a')) {
+        if (anchor.id.endsWith('-clipboard')) {
+            anchor.addEventListener('click', copy_canvas_to_clipboard);
+        }
+    }
 }
 
 function filter_names(name_search) {
@@ -394,9 +401,14 @@ function svg_to_image(element_id) {
     if (!canvas) {
         return;
     }
-    const anchor_id = element_id + '-image';
-    const anchor = document.getElementById(anchor_id);
-    if (!anchor) {
+    const clipboard_id = element_id + '-clipboard';
+    const clipboard_anchor = document.getElementById(clipboard_id);
+    if (!clipboard_anchor) {
+        return;
+    }
+    const view_id = element_id + '-view';
+    const image_anchor = document.getElementById(view_id);
+    if (!image_anchor) {
         return;
     }
 
@@ -422,15 +434,49 @@ function svg_to_image(element_id) {
         canvas.height = image.height;
 
         const ctx = canvas.getContext('2d');
-        // Draw a white background frst because the SVG is transparent.
+        // Draw a white background first because the SVG is transparent.
         ctx.fillStyle = 'white';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(image, 0, 0);
         URL.revokeObjectURL(url);
         let data = canvas.toDataURL('image/png');
-        anchor.className = "";
-        anchor.href = data;
+        image_anchor.className = "";
+        image_anchor.href = data;
+        clipboard_anchor.className = "";
     };
+}
+
+async function canvas_to_blob(canvas) {
+    return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+            if (blob) {
+                resolve(blob);
+            }
+            else {
+                reject(new Error("Failed to convert canvas to blob"));
+            }
+        });
+    });
+}
+
+function clipboard_write(blob) {
+    const data = [new ClipboardItem({ [blob.type]: blob })];
+    return navigator.clipboard.write(data);
+}
+
+async function copy_canvas_to_clipboard(ev) {
+    ev.preventDefault();
+    const element = ev.target;
+    const parts = element.id.split('-');
+
+    const canvas_id = `${parts[0]}-canvas`;
+    const canvas = document.getElementById(canvas_id);
+    if (!canvas) {
+        return;
+    }
+
+    canvas_to_blob(canvas)
+        .then(clipboard_write);
 }
 
 
